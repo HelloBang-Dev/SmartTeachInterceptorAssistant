@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CiTong</AssemblyName>
+    <RootNamespace>CiTong</RootNamespace>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\SmartTeachPen.PluginApi\SmartTeachPen.PluginApi.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="icon.png" />
+  </ItemGroup>
+
+  <!-- 自动点掉 CI 首次启动欢迎向导用到 System.Windows.Automation（WPF 桌面框架自带） -->
+
+  <!-- 随插件带的 .NET 10 侧进程（跑 CI 插件用），编译时一起放到输出目录的 bridge\ 下 -->
+  <ItemGroup>
+    <None Include="bridge\**\*" LinkBase="bridge" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- CI 插件运行环境不再随插件走：由 STP 安装目录的 cienv\v1 自带（只截取运行环境，不含 ClassIsland 主程序） -->
+
+</Project>
+
