@@ -1,12 +1,11 @@
 {
-  "id": "ink.kina.stp.citong",
-  "name": "CI通",
-  "version": "1.7.1",
+  "id": "ink.kina.stp.stia",
+  "name": "SmartTeachInterceptorAssistant",
+  "version": "2.0.0",
   "author": "HelloBang-Dev",
-  "description": "在 SmartTeachPen 里直接运行 ClassIsland 插件包（.cipx），机器上不用装 ClassIsland，也不会另开一台 CI。三条线全覆盖：CI 1.x（API 1.x，WPF）走 STP 内嵌的 1.x 运行环境；CI 2.0 线（API 2.0–2.1.0，net8/Avalonia 11）走 data\\cihost\\v21 内核；CI 2.2 线（API 2.1.1+，net10/Avalonia 12）走 data\\cihost\\v22 内核。内核都是把 ClassIsland 主程序编成运行库 + 无界面宿主，不弹 CI 主界面。插件带设置页时，它会作为「设置 → CI通」下面的一项直接嵌进 STP 设置窗，不弹独立窗口；STP 一关这些内核进程一起退出。上课/下课提醒统一由 SmartTeachIsland 发出；CI 插件自己弹的提醒也交给 SmartTeachIsland 用 CI 同款横幅渲染，语音走 STP 的 TTS，还能给 CI 插件模拟亮/暗与主题色。",
-  "entry": "CiTong.dll",
-  "type": "CiTong.CiTongPlugin",
-  "builtin": true,
-  "apiVersion": "1.5"
+  "description": "按键拦截：上课时把 Win、Win+D/E/R/L/Tab、Alt+Tab、Alt+F4、Ctrl+Esc 这些乱按的键真拦下来，Ctrl+Alt+I 一键开关，逐项可配。",
+  "entry": "SmartTeachInterceptorAssistant.dll",
+  "type": "SmartTeachInterceptorAssistant.InterceptorPlugin",
+  "apiVersion": "2.0",
+  "builtin": false
 }
-
