@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -30,4 +30,5 @@
   <!-- CI 插件运行环境不再随插件走：由 STP 安装目录的 cienv\v1 自带（只截取运行环境，不含 ClassIsland 主程序） -->
 
 </Project>
+
 
